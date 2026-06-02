@@ -1,0 +1,87 @@
+.common-header {
+  display: grid;
+  grid-template-columns: 180px minmax(240px, 1fr) 120px;
+  gap: 24px;
+  align-items: start;
+  width: min(1080px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+.logo-button,
+.wishlist-button,
+.header-search-button {
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.logo-button {
+  padding: 11px 0;
+  color: #111827;
+  background: transparent;
+  text-align: left;
+}
+
+.header-search-form {
+  min-width: 0;
+}
+
+.search-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+}
+
+.header-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #ffffff;
+  color: #111827;
+}
+
+.header-search-input:focus {
+  border-color: #2563eb;
+  outline: 2px solid rgba(37, 99, 235, 0.16);
+}
+
+.header-search-button,
+.wishlist-button {
+  padding: 10px 14px;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.wishlist-button {
+  justify-self: end;
+}
+
+.header-search-error {
+  margin: 6px 0 0;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .common-header {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .logo-button,
+  .wishlist-button {
+    justify-self: stretch;
+    text-align: center;
+  }
+}

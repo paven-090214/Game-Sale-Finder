@@ -1,0 +1,41 @@
+.app {
+  width: min(1080px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.app-header {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.app-header h1 {
+  margin: 0 0 12px;
+  color: #111827;
+  font-size: 40px;
+}
+
+.app-header p,
+.placeholder p {
+  margin: 0;
+  color: #4b5563;
+}
+
+.placeholder {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 24px;
+  background: #ffffff;
+}
+
+.placeholder h2 {
+  margin: 0 0 8px;
+  color: #111827;
+  font-size: 22px;
+}

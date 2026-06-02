@@ -1,0 +1,23 @@
+.wishlist-page {
+  width: min(1080px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.page-panel {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 24px;
+  background: #ffffff;
+}
+
+.page-panel h1 {
+  margin: 0 0 12px;
+  color: #111827;
+  font-size: 32px;
+}
+
+.page-panel p {
+  margin: 0;
+  color: #4b5563;
+}
