@@ -25,3 +25,255 @@
 .page-note {
   font-size: 14px;
 }
+
+.search-summary,
+.loading-message,
+.error-message,
+.empty-message {
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.search-summary {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.loading-message {
+  background: #f9fafb;
+  color: #4b5563;
+}
+
+.error-message {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.empty-message {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.game-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.search-results-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.search-results-main {
+  min-width: 0;
+}
+
+.selected-game-sidebar {
+  position: sticky;
+  top: 20px;
+}
+
+.game-card {
+  overflow: hidden;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+.game-card:hover {
+  border-color: #2563eb;
+}
+
+.game-thumb,
+.game-image-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.game-thumb {
+  object-fit: contain;
+  background: #f3f4f6;
+}
+
+.game-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5e7eb;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.game-card-content {
+  padding: 14px;
+}
+
+.game-title {
+  margin: 0 0 8px;
+  color: #111827;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.game-price {
+  margin: 0;
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.api-notice {
+  margin: 20px 0 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.selected-game-panel {
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 16px;
+  background: #eff6ff;
+}
+
+.selected-game-panel h2 {
+  margin: 0 0 8px;
+  color: #1d4ed8;
+  font-size: 20px;
+}
+
+.selected-game-title,
+.selected-game-price {
+  margin: 0 0 6px;
+}
+
+.selected-game-title {
+  color: #111827;
+  font-weight: 700;
+}
+
+.selected-game-price {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.selected-game-help {
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.deal-summary,
+.deal-loading-message,
+.deal-error-message,
+.deal-empty-message {
+  border-radius: 8px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.deal-summary {
+  background: #ffffff;
+  color: #1d4ed8;
+}
+
+.deal-loading-message {
+  background: #f9fafb;
+  color: #4b5563;
+}
+
+.deal-error-message {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.deal-empty-message {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.deal-control {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.sort-label {
+  color: #374151;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.deal-sort-select {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #ffffff;
+  color: #111827;
+}
+
+.deal-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.deal-card {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 12px;
+  background: #ffffff;
+}
+
+.deal-store {
+  margin: 0 0 8px;
+  color: #111827;
+  font-size: 16px;
+}
+
+.deal-price-row {
+  margin: 0 0 6px;
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.deal-saving {
+  margin: 0 0 10px;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.deal-link {
+  display: inline-block;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 860px) {
+  .search-results-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .selected-game-sidebar {
+    position: static;
+    order: -1;
+  }
+}

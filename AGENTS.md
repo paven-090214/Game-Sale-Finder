@@ -1,5 +1,20 @@
 # AGENTS.md
 
+## 주의사항
+
+- 작업 지시가 없으면 코드를 수정, 삭제하지 않는다.
+- 지시가 내려오기 전까지 플랜모드를 끝내지 않는다.
+
+## 코드 수정 완료시 알려야할 사항
+
+1. 수정한 파일 경로
+2. 수정한 위치 또는 함수/컴포넌트 이름
+3. 기존 코드가 어떤 상태였는지
+4. 바꾼 코드가 무엇인지
+5. 왜 그렇게 바꿨는지
+6. 화면/동작이 어떻게 달라졌는지
+7. 실행 확인 여부
+
 ## 프로젝트 개요
 
 이 프로젝트는 기말고사 React 미니 프로젝트용으로 만드는 **PC 게임 할인 가격 검색/비교 앱**이야.
@@ -39,6 +54,7 @@ React에서 외부 Open API를 `fetch`로 요청하고, 응답 데이터를 화�
 - `useEffect`
 - `useRef`
 - `useMemo`
+- `useContext`
 - 조건부 렌더링
 - `map` / `key`
 - 이벤트 처리
@@ -118,20 +134,19 @@ React에서 외부 Open API를 `fetch`로 요청하고, 응답 데이터를 화�
 
 ```txt
 src/
- ├─ App.jsx
- ├─ App.css
  ├─ components/
- │   ├─ Header.jsx
- │   ├─ SearchBar.jsx
- │   ├─ GameList.jsx
- │   ├─ GameCard.jsx
- │   ├─ DealList.jsx
- │   ├─ DealCard.jsx
- │   ├─ StoreFilter.jsx
- │   ├─ Loading.jsx
- │   └─ ErrorMessage.jsx
- └─ hooks/
-     └─ useCheapShark.js
+ │   └─ common/
+ │       ├─ CommonHeader.jsx
+ │       └─ CommonHeader.css
+ └─ pages/
+     └─ search/
+         ├─ SearchPage.jsx
+         ├─ SearchPage.css
+         └─ components/
+             ├─ GameList.jsx
+             ├─ GameCard.jsx
+             ├─ DealList.jsx
+             └─ DealCard.jsx
 ```
 
 단, `hooks/useCheapShark.js`는 선택 사항이야.

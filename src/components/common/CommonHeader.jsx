@@ -10,16 +10,17 @@ function CommonHeader({
   const [keyword, setKeyword] = useState(initialKeyword)
   const [errorMessage, setErrorMessage] = useState('')
 
+  // 검색폼이 submit될 경우 실행
   const handleSubmit = (event) => {
+    // html에서는 submit되면 페이지를 새로고침하기 때문에 기본 동작을 막음
     event.preventDefault()
 
     const trimmedKeyword = keyword.trim()
-
     if (trimmedKeyword === '') {
       setErrorMessage('검색어를 입력해 주세요.')
       return
     }
-
+    // 검색어에 이상이 없을 경우 이름 검색 함수를 실행
     setErrorMessage('')
     onSearch(trimmedKeyword)
   }
@@ -55,6 +56,7 @@ function CommonHeader({
             검색
           </button>
         </div>
+        {/* errorMessage가 있을 때만 에러 문구를 화면에 보여준다. */}
         {errorMessage && <p className="header-search-error">{errorMessage}</p>}
       </form>
 

@@ -253,22 +253,26 @@ https://www.cheapshark.com/redirect?dealID=dealID
 
 ## 5-7. 컴포넌트 구조
 
+
 ```txt
 src/
  ├─ App.jsx
- ├─ App.css
+ ├─ index.css
+ ├─ main.jsx
  ├─ components/
- │   ├─ Header.jsx
- │   ├─ SearchBar.jsx
- │   ├─ GameList.jsx
- │   ├─ GameCard.jsx
- │   ├─ DealList.jsx
- │   ├─ DealCard.jsx
- │   ├─ StoreFilter.jsx
- │   ├─ Loading.jsx
- │   └─ ErrorMessage.jsx
- └─ hooks/
-     └─ useCheapShark.js  선택 사항
+ │   └─ common/
+ │       ├─ CommonHeader.css
+ │       └─ CommonHeader.jsx
+ └─ pages/
+     ├─ main/
+     │   ├─ MainPage.css
+     │   └─ MainPage.jsx
+     ├─ search/
+     │   ├─ SearchPage.css
+     │   └─ SearchPage.jsx
+     └─ wishlist/
+         ├─ WishlistPage.css
+         └─ WishlistPage.jsx
 ```
 
 ### 컴포넌트 역할
