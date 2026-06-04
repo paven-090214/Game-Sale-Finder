@@ -3,6 +3,7 @@ import './CommonHeader.css'
 
 function CommonHeader({
   initialKeyword = '',
+  wishlistCount = 0,
   onLogoClick,
   onSearch,
   onWishlistClick,
@@ -65,7 +66,7 @@ function CommonHeader({
         className="wishlist-button"
         onClick={onWishlistClick}
       >
-        찜목록
+        찜목록({wishlistCount})
       </button>
     </header>
   )

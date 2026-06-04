@@ -1,11 +1,18 @@
 import CommonHeader from '../../components/common/CommonHeader'
 import './MainPage.css'
 
-function MainPage({ initialKeyword, onLogoClick, onSearch, onWishlistClick }) {
+function MainPage({
+  initialKeyword,
+  wishlistCount,
+  onLogoClick,
+  onSearch,
+  onWishlistClick,
+}) {
   return (
     <>
       <CommonHeader
         initialKeyword={initialKeyword}
+        wishlistCount={wishlistCount}
         onLogoClick={onLogoClick}
         onSearch={onSearch}
         onWishlistClick={onWishlistClick}

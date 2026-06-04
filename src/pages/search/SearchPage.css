@@ -17,7 +17,7 @@
   font-size: 32px;
 }
 
-.page-panel p {
+.search-keyword {
   margin: 0 0 8px;
   color: #4b5563;
 }
@@ -58,8 +58,12 @@
 
 .game-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, 220px), 220px)
+  );
   gap: 16px;
+  justify-content: start;
 }
 
 .search-results-layout {
@@ -136,135 +140,6 @@
   margin: 20px 0 0;
   color: #6b7280;
   font-size: 13px;
-}
-
-.selected-game-panel {
-  border: 1px solid #bfdbfe;
-  border-radius: 8px;
-  padding: 16px;
-  background: #eff6ff;
-}
-
-.selected-game-panel h2 {
-  margin: 0 0 8px;
-  color: #1d4ed8;
-  font-size: 20px;
-}
-
-.selected-game-title,
-.selected-game-price {
-  margin: 0 0 6px;
-}
-
-.selected-game-title {
-  color: #111827;
-  font-weight: 700;
-}
-
-.selected-game-price {
-  color: #2563eb;
-  font-weight: 700;
-}
-
-.selected-game-help {
-  color: #4b5563;
-  font-size: 14px;
-}
-
-.deal-summary,
-.deal-loading-message,
-.deal-error-message,
-.deal-empty-message {
-  border-radius: 8px;
-  margin: 12px 0 0;
-  padding: 10px 12px;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.deal-summary {
-  background: #ffffff;
-  color: #1d4ed8;
-}
-
-.deal-loading-message {
-  background: #f9fafb;
-  color: #4b5563;
-}
-
-.deal-error-message {
-  background: #fef2f2;
-  color: #dc2626;
-}
-
-.deal-empty-message {
-  background: #fffbeb;
-  color: #92400e;
-}
-
-.deal-control {
-  display: grid;
-  gap: 6px;
-  margin-top: 12px;
-}
-
-.sort-label {
-  color: #374151;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.deal-sort-select {
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  padding: 8px 10px;
-  background: #ffffff;
-  color: #111827;
-}
-
-.deal-list {
-  display: grid;
-  gap: 10px;
-  margin-top: 12px;
-  max-height: 420px;
-  overflow-y: auto;
-}
-
-.deal-card {
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  padding: 12px;
-  background: #ffffff;
-}
-
-.deal-store {
-  margin: 0 0 8px;
-  color: #111827;
-  font-size: 16px;
-}
-
-.deal-price-row {
-  margin: 0 0 6px;
-  color: #4b5563;
-  font-size: 14px;
-}
-
-.deal-saving {
-  margin: 0 0 10px;
-  color: #dc2626;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.deal-link {
-  display: inline-block;
-  border-radius: 8px;
-  padding: 8px 10px;
-  background: #2563eb;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
 }
 
 @media (max-width: 860px) {
