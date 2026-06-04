@@ -1,15 +1,23 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './CommonHeader.css'
 
 function CommonHeader({
   initialKeyword = '',
   wishlistCount = 0,
+  autoFocusSearch = false,
   onLogoClick,
   onSearch,
   onWishlistClick,
 }) {
   const [keyword, setKeyword] = useState(initialKeyword)
   const [errorMessage, setErrorMessage] = useState('')
+  const searchInputRef = useRef(null)
+
+  useEffect(() => {
+    if (autoFocusSearch) {
+      searchInputRef.current?.focus()
+    }
+  }, [autoFocusSearch])
 
   // 검색폼이 submit될 경우 실행
   const handleSubmit = (event) => {
@@ -49,6 +57,7 @@ function CommonHeader({
             id="common-header-search"
             className="header-search-input"
             type="search"
+            ref={searchInputRef}
             value={keyword}
             onChange={handleKeywordChange}
             placeholder="게임 제목을 입력하세요"

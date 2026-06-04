@@ -1,11 +1,12 @@
 .app {
   width: min(1080px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 48px 0;
+  padding: 56px 0 48px;
 }
 
-.app-header {
-  margin-bottom: 32px;
+.main-hero {
+  max-width: 760px;
+  margin-bottom: 40px;
 }
 
 .eyebrow {
@@ -15,27 +16,123 @@
   font-weight: 700;
 }
 
-.app-header h1 {
+.main-hero h1 {
   margin: 0 0 12px;
   color: #111827;
-  font-size: 40px;
+  font-size: 48px;
+  line-height: 1.15;
 }
 
-.app-header p,
-.placeholder p {
+.main-hero-description {
   margin: 0;
   color: #4b5563;
+  font-size: 18px;
+  line-height: 1.7;
 }
 
-.placeholder {
+.example-search-section,
+.how-to-section {
   border: 1px solid #d1d5db;
   border-radius: 8px;
   padding: 24px;
   background: #ffffff;
 }
 
-.placeholder h2 {
+.example-search-section {
+  margin-bottom: 24px;
+}
+
+.example-search-section h2,
+.section-heading h2 {
   margin: 0 0 8px;
   color: #111827;
   font-size: 22px;
+}
+
+.example-search-section p {
+  margin: 0;
+  color: #4b5563;
+}
+
+.example-game-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.example-game-button {
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 9px 14px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.example-game-button:hover {
+  border-color: #2563eb;
+  background: #dbeafe;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.how-to-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.how-to-card {
+  border-radius: 8px;
+  padding: 20px;
+  background: #f9fafb;
+}
+
+.how-to-number {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.how-to-card h3 {
+  margin: 0 0 8px;
+  color: #111827;
+  font-size: 18px;
+}
+
+.how-to-card p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.main-api-notice {
+  margin: 20px 0 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .app {
+    padding-top: 36px;
+  }
+
+  .main-hero h1 {
+    font-size: 38px;
+  }
+
+  .main-hero-description {
+    font-size: 16px;
+  }
+
+  .how-to-list {
+    grid-template-columns: 1fr;
+  }
 }
