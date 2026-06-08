@@ -16,6 +16,11 @@ body {
     sans-serif;
 }
 
+body.dark-mode {
+  background: #111827;
+  color: #f3f4f6;
+}
+
 button,
 input,
 select {

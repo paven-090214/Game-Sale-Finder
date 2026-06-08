@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react'
 import CommonHeader from '../../components/common/CommonHeader'
+import SaleDealCard from './components/SaleDealCard'
 import './MainPage.css'
-
+// 메인페이지 추천 게임
 const exampleGames = [
   'Tekken 8',
   'DJMAX RESPECT V',
@@ -11,12 +13,59 @@ const exampleGames = [
 ]
 
 function MainPage({
+  // 검색 키워드 문자열
   initialKeyword,
+  // 찜목록 개수
   wishlistCount,
+  // 로고 클릭 함수
   onLogoClick,
+  //  검색페이지로 이동 함수
   onSearch,
+  // 찜목록 클릭 함수
   onWishlistClick,
 }) {
+  // 현재 할인중인 게임 배열
+  const [saleDeals, setSaleDeals] = useState([])
+  //  할인 게임 API 요청 중인지 표시
+  const [saleLoading, setSaleLoading] = useState(false)
+  // 에러 메세지 표시
+  const [saleError, setSaleError] = useState('')
+  // 1페이지의 60개의 게임 불러와서 랜덤으로 배열
+  useEffect(() => {
+    const fetchSaleDeals = async () => {
+      try {
+        setSaleLoading(true)
+        setSaleError('')
+
+        const response = await fetch(
+          'https://www.cheapshark.com/api/1.0/deals?onSale=1&pageSize=60',
+        )
+
+        if (!response.ok) {
+          throw new Error('Sale deals API request failed')
+        }
+
+        const data = await response.json()
+        const randomDeals = [...data]
+          // 0부터 1 미만의 값을 만들고 -0.5로 음수 또는 양수로 바꿔 순서를 섞는다.
+          // 섞은 배열에서 앞의 4개만 선택해 메인페이지에 보여준다.
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 4)
+
+        setSaleDeals(randomDeals)
+      } catch {
+        setSaleError(
+          '할인 게임을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.',
+        )
+        setSaleDeals([])
+      } finally {
+        setSaleLoading(false)
+      }
+    }
+
+    fetchSaleDeals()
+  }, [])
+
   return (
     <>
       <CommonHeader
@@ -30,7 +79,6 @@ function MainPage({
 
       <main className="app">
         <section className="main-hero">
-          <p className="eyebrow">CheapShark API Project</p>
           <h1>Game Sale Finder</h1>
           <p className="main-hero-description">
             여러 스토어의 게임 가격을 하나씩 확인하지 말고, CheapShark API에서
@@ -55,9 +103,33 @@ function MainPage({
           </div>
         </section>
 
+        <section className="sale-deals-section">
+          <div className="section-heading">
+            <h2>현재 할인 중인 게임</h2>
+          </div>
+
+          {saleLoading && (
+            <p className="sale-loading-message">
+              현재 할인 중인 게임을 불러오는 중입니다...
+            </p>
+          )}
+          {saleError && <p className="sale-error-message">{saleError}</p>}
+          {!saleLoading && !saleError && saleDeals.length === 0 && (
+            <p className="sale-empty-message">
+              현재 확인할 수 있는 할인 게임이 없습니다.
+            </p>
+          )}
+          {!saleLoading && !saleError && saleDeals.length > 0 && (
+            <div className="sale-deal-list">
+              {saleDeals.map((deal) => (
+                <SaleDealCard key={deal.dealID} deal={deal} />
+              ))}
+            </div>
+          )}
+        </section>
+
         <section className="how-to-section">
           <div className="section-heading">
-            <p className="eyebrow">How to Use</p>
             <h2>게임 가격을 비교하는 방법</h2>
           </div>
 

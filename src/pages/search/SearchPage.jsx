@@ -5,12 +5,19 @@ import GameList from './components/GameList'
 import './SearchPage.css'
 
 function SearchPage({
+  // 검색어 값
   keyword,
+  // 찜목록 개수
   wishlistCount,
+  // 찜목록 배열
   wishlistGames,
+  // 찜목록 추가, 삭제 함수
   onToggleWishlist,
+  // 로고 클릭
   onLogoClick,
+  // 검색 페이지 이동 함수
   onSearch,
+  // 찜목록 이동 함수
   onWishlistClick,
 }) {
   // 게임 목록 배열
@@ -71,7 +78,6 @@ function SearchPage({
 
       <main className="search-page">
         <section className="page-panel">
-          <p className="eyebrow">Search Page</p>
           <h1>검색 결과</h1>
           <p className="search-keyword">
             입력한 검색어: <strong>{keyword}</strong>

@@ -1,40 +1,51 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import DealList from '../../pages/search/components/DealList'
 import './GameDealPanel.css'
 
 function GameDealPanel({
+  // 선택한 게임 객체
   selectedGame,
+  // 현재 찜목록에 저장된 게임 배열
   wishlistGames,
+  // 선택한 게임을 찜목록에 추가하거나 제거하는 함수
   onToggleWishlist,
 }) {
   // 선택한 게임의 스토어별 가격 정보 배열
   const [deals, setDeals] = useState([])
+
+/*
+deals 배열 예시
+  [
+    {
+      storeID: '1',
+      dealID: 'def456',
+      price: '11.99',
+      retailPrice: '19.99',
+      savings: '40.000000',
+    }
+  ]
+*/
+
   // CheapShark에서 제공하는 스토어 목록
   const [stores, setStores] = useState([])
+  // 선택한 게임의 가격 정보를 불러오는 중인지 표시
   const [dealLoading, setDealLoading] = useState(false)
+  // 에러 메시지 표시
   const [dealError, setDealError] = useState('')
-  // price는 낮은 할인가순, savings는 높은 할인율순
-  const [sortType, setSortType] = useState('price')
 
-  // 선택한 게임이 현재 찜목록에 있는지 gameID로 확인한다.
+  // 선택한 게임이 현재 찜목록에 있는지 gameID로 확인
   const isSelectedGameWishlisted = selectedGame
     ? wishlistGames.some(
         (wishlistGame) => wishlistGame.gameID === selectedGame.gameID,
       )
     : false
 
-  // 가격 정보나 정렬 기준이 바뀔 때만 정렬된 배열을 다시 계산한다.
-  const sortedDeals = useMemo(() => {
-    const copiedDeals = [...deals]
+  // 원본 deals 배열은 바꾸지 않고, 화면에는 가격이 낮은 순서로 표시
+  const sortedDeals = [...deals].sort(
+    (a, b) => Number(a.price) - Number(b.price),
+  )
 
-    if (sortType === 'savings') {
-      return copiedDeals.sort((a, b) => Number(b.savings) - Number(a.savings))
-    }
-
-    return copiedDeals.sort((a, b) => Number(a.price) - Number(b.price))
-  }, [deals, sortType])
-
-  // 가격 카드에서 storeID 대신 스토어 이름을 보여주기 위해 목록을 가져온다.
+  // 가격 카드에서 storeID 대신 스토어 이름을 보여주기 위해 목록을 가져옴
   useEffect(() => {
     const fetchStores = async () => {
       try {
@@ -54,7 +65,7 @@ function GameDealPanel({
     fetchStores()
   }, [])
 
-  // 사용자가 선택한 게임이 바뀌면 해당 게임의 상세 가격 정보를 가져온다.
+  // 사용자가 선택한 게임이 바뀌면 해당 게임의 상세 가격 정보를 가져옴
   useEffect(() => {
     const fetchGameDeals = async () => {
       try {
@@ -84,6 +95,7 @@ function GameDealPanel({
     }
   }, [selectedGame])
 
+  // 아직 게임을 선택하지 않았을 경우 문구
   if (!selectedGame) {
     return (
       <section className="selected-game-panel">
@@ -122,22 +134,8 @@ function GameDealPanel({
       {!dealLoading && !dealError && deals.length > 0 && (
         <>
           <p className="deal-summary">
-            가격 정보 {deals.length}개를 찾았습니다.
+            가격 정보 {deals.length}개를 가격순으로 보여줍니다.
           </p>
-          <div className="deal-control">
-            <label className="sort-label" htmlFor="deal-sort">
-              스토어 가격 정렬
-            </label>
-            <select
-              id="deal-sort"
-              className="deal-sort-select"
-              value={sortType}
-              onChange={(event) => setSortType(event.target.value)}
-            >
-              <option value="price">낮은 할인가순</option>
-              <option value="savings">높은 할인율순</option>
-            </select>
-          </div>
           <DealList deals={sortedDeals} stores={stores} />
         </>
       )}

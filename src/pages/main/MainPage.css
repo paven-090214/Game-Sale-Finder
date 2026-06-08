@@ -9,13 +9,6 @@
   margin-bottom: 40px;
 }
 
-.eyebrow {
-  margin: 0 0 8px;
-  color: #2563eb;
-  font-size: 14px;
-  font-weight: 700;
-}
-
 .main-hero h1 {
   margin: 0 0 12px;
   color: #111827;
@@ -28,8 +21,10 @@
   color: #4b5563;
   font-size: 18px;
   line-height: 1.7;
+  word-break: keep-all;
 }
 
+.sale-deals-section,
 .example-search-section,
 .how-to-section {
   border: 1px solid #d1d5db;
@@ -38,15 +33,137 @@
   background: #ffffff;
 }
 
+.sale-deals-section,
 .example-search-section {
   margin-bottom: 24px;
 }
 
+.sale-deals-section h2,
 .example-search-section h2,
 .section-heading h2 {
   margin: 0 0 8px;
   color: #111827;
   font-size: 22px;
+}
+
+.sale-loading-message,
+.sale-error-message,
+.sale-empty-message {
+  border-radius: 8px;
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sale-loading-message {
+  background: #f9fafb;
+  color: #4b5563;
+}
+
+.sale-error-message {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.sale-empty-message {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.sale-deal-list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, 220px), 220px)
+  );
+  gap: 16px;
+  justify-content: center;
+}
+
+.sale-deal-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.sale-deal-thumb,
+.sale-deal-image-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.sale-deal-thumb {
+  object-fit: contain;
+  background: #f3f4f6;
+}
+
+.sale-deal-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5e7eb;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sale-deal-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 14px;
+}
+
+.sale-deal-title {
+  display: -webkit-box;
+  min-height: calc(1.35em * 2);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin: 0 0 10px;
+  color: #111827;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.sale-deal-normal-price,
+.sale-deal-sale-price,
+.sale-deal-saving {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.sale-deal-normal-price {
+  color: #6b7280;
+}
+
+.sale-deal-sale-price {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.sale-deal-saving {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.sale-deal-link {
+  display: inline-block;
+  align-self: flex-start;
+  border-radius: 8px;
+  margin-top: auto;
+  padding: 8px 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .example-search-section p {
@@ -117,6 +234,80 @@
   margin: 20px 0 0;
   color: #6b7280;
   font-size: 13px;
+}
+
+.dark-mode .main-hero h1,
+.dark-mode .sale-deals-section h2,
+.dark-mode .example-search-section h2,
+.dark-mode .section-heading h2,
+.dark-mode .how-to-card h3 {
+  color: #f9fafb;
+}
+
+.dark-mode .main-hero-description,
+.dark-mode .example-search-section p,
+.dark-mode .how-to-card p,
+.dark-mode .main-api-notice {
+  color: #d1d5db;
+}
+
+.dark-mode .example-search-section,
+.dark-mode .sale-deals-section,
+.dark-mode .how-to-section {
+  border-color: #374151;
+  background: #1f2937;
+}
+
+.dark-mode .sale-loading-message {
+  background: #111827;
+  color: #d1d5db;
+}
+
+.dark-mode .sale-error-message {
+  background: #450a0a;
+  color: #fecaca;
+}
+
+.dark-mode .sale-empty-message {
+  background: #422006;
+  color: #fde68a;
+}
+
+.dark-mode .sale-deal-card {
+  border-color: #374151;
+  background: #111827;
+}
+
+.dark-mode .sale-deal-thumb {
+  background: #1f2937;
+}
+
+.dark-mode .sale-deal-image-placeholder {
+  background: #374151;
+  color: #d1d5db;
+}
+
+.dark-mode .sale-deal-title {
+  color: #f9fafb;
+}
+
+.dark-mode .sale-deal-normal-price {
+  color: #d1d5db;
+}
+
+.dark-mode .how-to-card {
+  background: #111827;
+}
+
+.dark-mode .example-game-button {
+  border-color: #1d4ed8;
+  background: #172554;
+  color: #bfdbfe;
+}
+
+.dark-mode .example-game-button:hover {
+  border-color: #60a5fa;
+  background: #1e3a8a;
 }
 
 @media (max-width: 760px) {

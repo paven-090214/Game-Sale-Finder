@@ -1,3 +1,4 @@
+// 게임 객체와 게임 선택 함수
 function GameCard({ game, onSelectGame }) {
   return (
     <button

@@ -5,42 +5,51 @@ import WishlistCard from './components/WishlistCard'
 import './WishlistPage.css'
 
 function WishlistPage({
+  // 검색 키워드 문자열
   initialKeyword,
+  // 찜목록 개수
   wishlistCount,
+  // 찜목록 게임 배열
   wishlistGames,
+  // 찜 추가, 삭제 버튼 함수
   onToggleWishlist,
+  // 로고 클릭 함수
   onLogoClick,
+  // 검색페이지 이동 함수
   onSearch,
+  // 찜목록 이동 함수
   onWishlistClick,
 }) {
-  // 찜목록에서 사용자가 선택한 게임을 따로 관리한다.
+  // 찜목록에서 사용자가 선택한 게임을 따로 관리
   const [selectedGame, setSelectedGame] = useState(null)
-  // 찜목록 카드의 정렬 기준을 관리한다.
+  // 찜목록 카드의 정렬 기준을 관리
   const [sortType, setSortType] = useState('name')
 
-  // 원본 wishlistGames 배열은 바꾸지 않고, 화면에 보여줄 순서만 계산한다.
+  // 원본 wishlistGames 배열은 바꾸지 않고, 화면에 보여줄 순서만 계산
   const sortedWishlistGames = useMemo(() => {
     const copiedGames = [...wishlistGames]
-
+    // 가격순이라면 가격순으로 배열 정렬 
     if (sortType === 'price') {
       return copiedGames.sort(
         (a, b) => Number(a.cheapest) - Number(b.cheapest),
       )
     }
-
+    // 이름순 이라면 이름순으로 배열 정렬
     return copiedGames.sort((a, b) =>
+      // localeCompare() -> 문자열끼리 정렬 순서를 비교하는 함수
       a.external.localeCompare(b.external),
     )
+    // select 정렬 바뀔때마다 실행
   }, [wishlistGames, sortType])
-
+  // 선택게임 변경
   const handleSelectGame = (game) => {
     setSelectedGame(game)
   }
-
+  // 찜목록 추가, 삭제 함수 -> 여기선 삭제만 가능
   const handleToggleWishlist = (game) => {
     onToggleWishlist(game)
 
-    // 선택한 게임을 찜목록에서 삭제하면 우측 가격 패널도 초기화한다.
+    // 선택한 게임을 찜목록에서 삭제하면 우측 가격 패널도 초기화
     if (selectedGame?.gameID === game.gameID) {
       setSelectedGame(null)
     }
@@ -58,7 +67,6 @@ function WishlistPage({
 
       <main className="wishlist-page">
         <section className="page-panel">
-          <p className="eyebrow">Wishlist Page</p>
           <h1>찜목록</h1>
           {wishlistGames.length === 0 && (
             <div className="wishlist-empty">
@@ -70,7 +78,7 @@ function WishlistPage({
             <>
               <div className="wishlist-control">
                 <label className="wishlist-sort-label" htmlFor="wishlist-sort">
-                  찜목록 정렬
+                  정렬 기준
                 </label>
                 <select
                   id="wishlist-sort"
