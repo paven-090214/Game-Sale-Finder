@@ -4,69 +4,69 @@ import './CommonHeader.css'
 
 function CommonHeader({
   // 초기 검색 키워드
-  initialKeyword = '',
+  firstKeyword = '',
   // 찜목록 개수
-  wishlistCount = 0,
+  wishCount = 0,
   // 검색창에 자동 포커스
-  autoFocusSearch = false,
+  autoFocus = false,
   // 로고 클릭 함수
-  onLogoClick,
+  logoClick,
   // 검색 함수
-  onSearch,
+  searchClick,
   // 찜목록 이동 함수
-  onWishlistClick,
+  wishPageClick,
 }) {
   // 다크모드의 상태값을 가져옴
   const { isDarkMode, toggleDarkMode } = useContext(ThemeContext)
 
   // 검색창 입력값 상태
-  const [keyword, setKeyword] = useState(initialKeyword)
+  const [word, setWord] = useState(firstKeyword)
   // 에러 메세지
-  const [errorMessage, setErrorMessage] = useState('')
+  const [msg, setMsg] = useState('')
   // 자동 포커스
-  const searchInputRef = useRef(null)
-  // autoFocusSearch가 true인 페이지에서는 렌더링 후 검색창에 자동 포커스를 줌
+  const inputRef = useRef(null)
+  // autoFocus가 true인 페이지에서는 렌더링 후 검색창에 자동 포커스를 줌
   // 현재는 메인페이지에서만 전달함
   useEffect(() => {
-    // searchInputRef.current에 input요소가 들어감
-    if (autoFocusSearch) {
-      searchInputRef.current?.focus()
+    // inputRef.current에 input요소가 들어감
+    if (autoFocus) {
+      inputRef.current?.focus()
     }
-  }, [autoFocusSearch])
+  }, [autoFocus])
 
   // 검색폼이 submit될 경우 실행
-  const handleSubmit = (event) => {
+  const submitFunction = (event) => {
 
     // html에서는 submit되면 페이지를 새로고침하기 때문에 기본 동작을 막음
     event.preventDefault()
 
     // 문자게 공백이 들어가는 상황을 막음
-    const trimmedKeyword = keyword.trim()
-    if (trimmedKeyword === '') {
+    const searchWord = word.trim()
+    if (searchWord === '') {
       // 에러메세지 출력
-      setErrorMessage('검색어를 입력해 주세요.')
+      setMsg('검색어를 입력해 주세요.')
       return
     }
     // 검색어에 이상이 없을 경우 이름 검색 함수를 실행
-    setErrorMessage('')
-    onSearch(trimmedKeyword)
+    setMsg('')
+    searchClick(searchWord)
   }
   // 검색어 변경
-  const handleKeywordChange = (event) => {
-    setKeyword(event.target.value)
+  const changeFunction = (event) => {
+    setWord(event.target.value)
 
-    if (errorMessage) {
-      setErrorMessage('')
+    if (msg) {
+      setMsg('')
     }
   }
 
   return (
     <header className="common-header">
-      <button type="button" className="logo-button" onClick={onLogoClick}>
+      <button type="button" className="logo-button" onClick={logoClick}>
         Game Sale Finder
       </button>
 
-      <form className="header-search-form" onSubmit={handleSubmit}>
+      <form className="header-search-form" onSubmit={submitFunction}>
         <label className="search-label" htmlFor="common-header-search">
           게임 검색
         </label>
@@ -76,9 +76,9 @@ function CommonHeader({
             className="header-search-input"
             type="search"
             // input을 ref에 연결해달라고 표시 
-            ref={searchInputRef}
-            value={keyword}
-            onChange={handleKeywordChange}
+            ref={inputRef}
+            value={word}
+            onChange={changeFunction}
             placeholder="게임 제목을 입력하세요"
           />
           <button type="submit" className="header-search-button">
@@ -86,7 +86,7 @@ function CommonHeader({
           </button>
         </div>
         {/* errorMessage가 있을 때만 에러 문구를 화면에 보여준다. */}
-        {errorMessage && <p className="header-search-error">{errorMessage}</p>}
+        {msg && <p className="header-search-error">{msg}</p>}
       </form>
 
       <div className="header-action-buttons">
@@ -101,9 +101,9 @@ function CommonHeader({
         <button
           type="button"
           className="wishlist-button"
-          onClick={onWishlistClick}
+          onClick={wishPageClick}
         >
-          찜목록({wishlistCount})
+          찜목록({wishCount})
         </button>
       </div>
     </header>

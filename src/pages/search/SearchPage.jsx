@@ -8,17 +8,17 @@ function SearchPage({
   // 검색어 값
   keyword,
   // 찜목록 개수
-  wishlistCount,
+  wishCount,
   // 찜목록 배열
-  wishlistGames,
+  wishList,
   // 찜목록 추가, 삭제 함수
-  onToggleWishlist,
+  wishButtonClick,
   // 로고 클릭
-  onLogoClick,
+  logoClick,
   // 검색 페이지 이동 함수
-  onSearch,
+  searchClick,
   // 찜목록 이동 함수
-  onWishlistClick,
+  wishPageClick,
 }) {
   // 게임 목록 배열
   const [games, setGames] = useState([])
@@ -27,53 +27,53 @@ function SearchPage({
   // API 요청 실패 메시지
   const [error, setError] = useState('')
   // 사용자가 클릭한 게임 정보
-  const [selectedGame, setSelectedGame] = useState(null)
+  const [pickGame, setPickGame] = useState(null)
 
   // 게임 선택 함수
-  const handleSelectGame = (game) => {
-    setSelectedGame(game)
+  const gameClick = (game) => {
+    setPickGame(game)
   }
 
   useEffect(() => {
     // 비동기 처리로 데이터 가져오는 함수
-    const fetchGames = async () => {
+    const getGames = async () => {
       try {
         setLoading(true)
         setError('')
 
-        const response = await fetch(
+        const res = await fetch(
           `https://www.cheapshark.com/api/1.0/games?title=${encodeURIComponent(keyword)}`,
         )
         // 응답 실패 확인
-        if (!response.ok) {
+        if (!res.ok) {
           throw new Error('API request failed')
         }
 
-        const data = await response.json()
-        setGames(data)
-        setSelectedGame(null)
+        const list = await res.json()
+        setGames(list)
+        setPickGame(null)
       } catch {
         setError('데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.')
         setGames([])
-        setSelectedGame(null)
+        setPickGame(null)
       } finally {
         setLoading(false)
       }
     }
     // 검색어가 비어있을 경우 API 요청을 보낼지 말지 막음
     if (keyword) {
-      fetchGames()
+      getGames()
     }
   }, [keyword])
 
   return (
     <>
       <CommonHeader
-        initialKeyword={keyword}
-        wishlistCount={wishlistCount}
-        onLogoClick={onLogoClick}
-        onSearch={onSearch}
-        onWishlistClick={onWishlistClick}
+        firstKeyword={keyword}
+        wishCount={wishCount}
+        logoClick={logoClick}
+        searchClick={searchClick}
+        wishPageClick={wishPageClick}
       />
 
       <main className="search-page">
@@ -100,14 +100,14 @@ function SearchPage({
               <div className="search-results-layout">
                 <div className="search-results-main">
                   {/* 게임 배열과, 게임 선택 함수 */}
-                  <GameList games={games} onSelectGame={handleSelectGame} />
+                  <GameList games={games} gameClick={gameClick} />
                 </div>
 
                 <aside className="selected-game-sidebar">
                   <GameDealPanel
-                    selectedGame={selectedGame}
-                    wishlistGames={wishlistGames}
-                    onToggleWishlist={onToggleWishlist}
+                    pickGame={pickGame}
+                    wishList={wishList}
+                    wishButtonClick={wishButtonClick}
                   />
                 </aside>
               </div>

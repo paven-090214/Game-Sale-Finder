@@ -1,10 +1,10 @@
-function WishlistCard({ game, onSelectGame, onToggleWishlist }) {
+function WishlistCard({ game, gameClick, wishDeleteClick }) {
   return (
     <article className="wishlist-card">
       <button
         type="button"
         className="wishlist-card-select-button"
-        onClick={() => onSelectGame(game)}
+        onClick={() => gameClick(game)}
       >
         {game.thumb ? (
           <img
@@ -28,7 +28,7 @@ function WishlistCard({ game, onSelectGame, onToggleWishlist }) {
         <button
           type="button"
           className="wishlist-card-delete-button"
-          onClick={() => onToggleWishlist(game)}
+          onClick={() => wishDeleteClick(game)}
         >
           찜목록에서 제거
         </button>

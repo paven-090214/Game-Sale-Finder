@@ -14,67 +14,67 @@ const exampleGames = [
 
 function MainPage({
   // 검색 키워드 문자열
-  initialKeyword,
+  firstKeyword,
   // 찜목록 개수
-  wishlistCount,
+  wishCount,
   // 로고 클릭 함수
-  onLogoClick,
+  logoClick,
   //  검색페이지로 이동 함수
-  onSearch,
+  searchClick,
   // 찜목록 클릭 함수
-  onWishlistClick,
+  wishPageClick,
 }) {
   // 현재 할인중인 게임 배열
-  const [saleDeals, setSaleDeals] = useState([])
+  const [saleList, setSaleList] = useState([])
   //  할인 게임 API 요청 중인지 표시
   const [saleLoading, setSaleLoading] = useState(false)
   // 에러 메세지 표시
   const [saleError, setSaleError] = useState('')
   // 1페이지의 60개의 게임 불러와서 랜덤으로 배열
   useEffect(() => {
-    const fetchSaleDeals = async () => {
+    const getSaleGames = async () => {
       try {
         setSaleLoading(true)
         setSaleError('')
 
-        const response = await fetch(
+        const res = await fetch(
           'https://www.cheapshark.com/api/1.0/deals?onSale=1&pageSize=60',
         )
 
-        if (!response.ok) {
+        if (!res.ok) {
           throw new Error('Sale deals API request failed')
         }
 
-        const data = await response.json()
-        const randomDeals = [...data]
+        const list = await res.json()
+        const randomList = [...list]
           // 0부터 1 미만의 값을 만들고 -0.5로 음수 또는 양수로 바꿔 순서를 섞는다.
           // 섞은 배열에서 앞의 4개만 선택해 메인페이지에 보여준다.
           .sort(() => Math.random() - 0.5)
           .slice(0, 4)
 
-        setSaleDeals(randomDeals)
+        setSaleList(randomList)
       } catch {
         setSaleError(
           '할인 게임을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.',
         )
-        setSaleDeals([])
+        setSaleList([])
       } finally {
         setSaleLoading(false)
       }
     }
 
-    fetchSaleDeals()
+    getSaleGames()
   }, [])
 
   return (
     <>
       <CommonHeader
-        initialKeyword={initialKeyword}
-        wishlistCount={wishlistCount}
-        onLogoClick={onLogoClick}
-        onSearch={onSearch}
-        onWishlistClick={onWishlistClick}
-        autoFocusSearch
+        firstKeyword={firstKeyword}
+        wishCount={wishCount}
+        logoClick={logoClick}
+        searchClick={searchClick}
+        wishPageClick={wishPageClick}
+        autoFocus
       />
 
       <main className="app">
@@ -95,7 +95,7 @@ function MainPage({
                 key={gameTitle}
                 type="button"
                 className="example-game-button"
-                onClick={() => onSearch(gameTitle)}
+                onClick={() => searchClick(gameTitle)}
               >
                 {gameTitle}
               </button>
@@ -114,14 +114,14 @@ function MainPage({
             </p>
           )}
           {saleError && <p className="sale-error-message">{saleError}</p>}
-          {!saleLoading && !saleError && saleDeals.length === 0 && (
+          {!saleLoading && !saleError && saleList.length === 0 && (
             <p className="sale-empty-message">
               현재 확인할 수 있는 할인 게임이 없습니다.
             </p>
           )}
-          {!saleLoading && !saleError && saleDeals.length > 0 && (
+          {!saleLoading && !saleError && saleList.length > 0 && (
             <div className="sale-deal-list">
-              {saleDeals.map((deal) => (
+              {saleList.map((deal) => (
                 <SaleDealCard key={deal.dealID} deal={deal} />
               ))}
             </div>

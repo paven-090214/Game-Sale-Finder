@@ -1,10 +1,10 @@
 // 게임 객체와 게임 선택 함수
-function GameCard({ game, onSelectGame }) {
+function GameCard({ game, gameClick }) {
   return (
     <button
       type="button"
       className="game-card"
-      onClick={() => onSelectGame(game)}
+      onClick={() => gameClick(game)}
     >
       {game.thumb ? (
         <img className="game-thumb" src={game.thumb} alt={game.external} />

@@ -6,75 +6,75 @@ import './WishlistPage.css'
 
 function WishlistPage({
   // 검색 키워드 문자열
-  initialKeyword,
+  firstKeyword,
   // 찜목록 개수
-  wishlistCount,
+  wishCount,
   // 찜목록 게임 배열
-  wishlistGames,
+  wishList,
   // 찜 추가, 삭제 버튼 함수
-  onToggleWishlist,
+  wishButtonClick,
   // 로고 클릭 함수
-  onLogoClick,
+  logoClick,
   // 검색페이지 이동 함수
-  onSearch,
+  searchClick,
   // 찜목록 이동 함수
-  onWishlistClick,
+  wishPageClick,
 }) {
   // 찜목록에서 사용자가 선택한 게임을 따로 관리
-  const [selectedGame, setSelectedGame] = useState(null)
+  const [pickGame, setPickGame] = useState(null)
   // 찜목록 카드의 정렬 기준을 관리
   const [sortType, setSortType] = useState('name')
 
-  // 원본 wishlistGames 배열은 바꾸지 않고, 화면에 보여줄 순서만 계산
-  const sortedWishlistGames = useMemo(() => {
-    const copiedGames = [...wishlistGames]
+  // 원본 wishList 배열은 바꾸지 않고, 화면에 보여줄 순서만 계산
+  const showWishList = useMemo(() => {
+    const copyList = [...wishList]
     // 가격순이라면 가격순으로 배열 정렬 
     if (sortType === 'price') {
-      return copiedGames.sort(
+      return copyList.sort(
         (a, b) => Number(a.cheapest) - Number(b.cheapest),
       )
     }
     // 이름순 이라면 이름순으로 배열 정렬
-    return copiedGames.sort((a, b) =>
+    return copyList.sort((a, b) =>
       // localeCompare() -> 문자열끼리 정렬 순서를 비교하는 함수
       a.external.localeCompare(b.external),
     )
     // select 정렬 바뀔때마다 실행
-  }, [wishlistGames, sortType])
+  }, [wishList, sortType])
   // 선택게임 변경
-  const handleSelectGame = (game) => {
-    setSelectedGame(game)
+  const gameClick = (game) => {
+    setPickGame(game)
   }
   // 찜목록 추가, 삭제 함수 -> 여기선 삭제만 가능
-  const handleToggleWishlist = (game) => {
-    onToggleWishlist(game)
+  const wishDeleteClick = (game) => {
+    wishButtonClick(game)
 
     // 선택한 게임을 찜목록에서 삭제하면 우측 가격 패널도 초기화
-    if (selectedGame?.gameID === game.gameID) {
-      setSelectedGame(null)
+    if (pickGame?.gameID === game.gameID) {
+      setPickGame(null)
     }
   }
 
   return (
     <>
       <CommonHeader
-        initialKeyword={initialKeyword}
-        wishlistCount={wishlistCount}
-        onLogoClick={onLogoClick}
-        onSearch={onSearch}
-        onWishlistClick={onWishlistClick}
+        firstKeyword={firstKeyword}
+        wishCount={wishCount}
+        logoClick={logoClick}
+        searchClick={searchClick}
+        wishPageClick={wishPageClick}
       />
 
       <main className="wishlist-page">
         <section className="page-panel">
           <h1>찜목록</h1>
-          {wishlistGames.length === 0 && (
+          {wishList.length === 0 && (
             <div className="wishlist-empty">
               <p>찜한 게임이 없습니다.</p>
               <p>검색해서 관심 있는 게임을 찜목록에 추가해 보세요.</p>
             </div>
           )}
-          {wishlistGames.length > 0 && (
+          {wishList.length > 0 && (
             <>
               <div className="wishlist-control">
                 <label className="wishlist-sort-label" htmlFor="wishlist-sort">
@@ -93,12 +93,12 @@ function WishlistPage({
               <div className="wishlist-results-layout">
                 <div className="wishlist-results-main">
                   <div className="wishlist-list">
-                    {sortedWishlistGames.map((game) => (
+                    {showWishList.map((game) => (
                       <WishlistCard
                         key={game.gameID}
                         game={game}
-                        onSelectGame={handleSelectGame}
-                        onToggleWishlist={handleToggleWishlist}
+                        gameClick={gameClick}
+                        wishDeleteClick={wishDeleteClick}
                       />
                     ))}
                   </div>
@@ -106,9 +106,9 @@ function WishlistPage({
 
                 <aside className="wishlist-selected-sidebar">
                   <GameDealPanel
-                    selectedGame={selectedGame}
-                    wishlistGames={wishlistGames}
-                    onToggleWishlist={handleToggleWishlist}
+                    pickGame={pickGame}
+                    wishList={wishList}
+                    wishButtonClick={wishDeleteClick}
                   />
                 </aside>
               </div>
